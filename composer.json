@@ -5,12 +5,12 @@
     "license": "MIT",
     "autoload": {
         "psr-4": {
-            "RonAppleton\\GeoJson\\": "src/"
+            "AppEngine\\GeoJson\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "RonAppleton\\GeoJson\\Tests\\": "tests/"
+            "AppEngine\\GeoJson\\Tests\\": "tests/"
         }
     },
     "authors": [
@@ -34,6 +34,11 @@
         },
         "allow-plugins": {
             "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-2.x": "2.0.x-dev"
         }
     },
     "scripts": {

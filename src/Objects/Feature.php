@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace RonAppleton\GeoJson\Objects;
+namespace AppEngine\GeoJson\Objects;
 
-use RonAppleton\GeoJson\Abstracts\GeoJsonObject;
-use RonAppleton\GeoJson\Enums\FeatureExceptionType;
-use RonAppleton\GeoJson\Exceptions\Feature as FeatureException;
-use RonAppleton\GeoJson\Interfaces\GeoJsonObject as GeoJsonObjectInterface;
+use AppEngine\GeoJson\Abstracts\GeoJsonObject;
+use AppEngine\GeoJson\Enums\FeatureExceptionType;
+use AppEngine\GeoJson\Exceptions\Feature as FeatureException;
+use AppEngine\GeoJson\Interfaces\GeoJsonObject as GeoJsonObjectInterface;
 
 use function array_key_exists;
 use function array_keys;

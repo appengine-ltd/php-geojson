@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace RonAppleton\GeoJson\Objects;
+namespace AppEngine\GeoJson\Objects;
 
-use RonAppleton\GeoJson\Abstracts\GeoJsonObject;
-use RonAppleton\GeoJson\Enums\PolygonExceptionType;
-use RonAppleton\GeoJson\Exceptions\NotEnoughPoints;
-use RonAppleton\GeoJson\Exceptions\Polygon as PolygonException;
+use AppEngine\GeoJson\Abstracts\GeoJsonObject;
+use AppEngine\GeoJson\Enums\PolygonExceptionType;
+use AppEngine\GeoJson\Exceptions\NotEnoughPoints;
+use AppEngine\GeoJson\Exceptions\Polygon as PolygonException;
 
 use function array_map;
 use function count;

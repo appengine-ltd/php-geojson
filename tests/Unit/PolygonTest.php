@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace RonAppleton\GeoJson\Tests\Unit;
+namespace AppEngine\GeoJson\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
-use RonAppleton\GeoJson\Enums\GeoJsonType;
-use RonAppleton\GeoJson\Exceptions\NotEnoughPoints;
-use RonAppleton\GeoJson\Exceptions\Polygon as PolygonException;
-use RonAppleton\GeoJson\Objects\Factory;
-use RonAppleton\GeoJson\Objects\Point;
-use RonAppleton\GeoJson\Objects\Polygon;
+use AppEngine\GeoJson\Enums\GeoJsonType;
+use AppEngine\GeoJson\Exceptions\NotEnoughPoints;
+use AppEngine\GeoJson\Exceptions\Polygon as PolygonException;
+use AppEngine\GeoJson\Objects\Factory;
+use AppEngine\GeoJson\Objects\Point;
+use AppEngine\GeoJson\Objects\Polygon;
 
 class PolygonTest extends TestCase
 {

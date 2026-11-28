@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace RonAppleton\GeoJson\Tests\Unit;
+namespace AppEngine\GeoJson\Tests\Unit;
 
 use JsonException;
 use PHPUnit\Framework\TestCase;
-use RonAppleton\GeoJson\Enums\GeoJsonType;
-use RonAppleton\GeoJson\Objects\Factory;
-use RonAppleton\GeoJson\Objects\Feature;
-use RonAppleton\GeoJson\Objects\FeatureCollection;
-use RonAppleton\GeoJson\Objects\LineString;
-use RonAppleton\GeoJson\Objects\Point;
-use RonAppleton\GeoJson\Objects\Polygon;
+use AppEngine\GeoJson\Enums\GeoJsonType;
+use AppEngine\GeoJson\Objects\Factory;
+use AppEngine\GeoJson\Objects\Feature;
+use AppEngine\GeoJson\Objects\FeatureCollection;
+use AppEngine\GeoJson\Objects\LineString;
+use AppEngine\GeoJson\Objects\Point;
+use AppEngine\GeoJson\Objects\Polygon;
 
 /**
  * @phpcs:disable SlevomatCodingStandard.Functions.FunctionLength.FunctionLength

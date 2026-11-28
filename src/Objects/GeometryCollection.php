@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace RonAppleton\GeoJson\Objects;
+namespace AppEngine\GeoJson\Objects;
 
-use RonAppleton\GeoJson\Abstracts\GeoJsonObject;
-use RonAppleton\GeoJson\Enums\GeometryCollectionExceptionType;
-use RonAppleton\GeoJson\Exceptions\GeometryCollection as GeometryCollectionException;
-use RonAppleton\GeoJson\Interfaces\GeoJsonObject as GeoJsonObjectInterface;
+use AppEngine\GeoJson\Abstracts\GeoJsonObject;
+use AppEngine\GeoJson\Enums\GeometryCollectionExceptionType;
+use AppEngine\GeoJson\Exceptions\GeometryCollection as GeometryCollectionException;
+use AppEngine\GeoJson\Interfaces\GeoJsonObject as GeoJsonObjectInterface;
 
 use function array_map;
 

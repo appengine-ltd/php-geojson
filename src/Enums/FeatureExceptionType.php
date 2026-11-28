@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace RonAppleton\GeoJson\Enums;
+namespace AppEngine\GeoJson\Enums;
 
 enum FeatureExceptionType: string
 {

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace RonAppleton\GeoJson\Objects;
+namespace AppEngine\GeoJson\Objects;
 
-use RonAppleton\GeoJson\Abstracts\GeoJsonObject;
-use RonAppleton\GeoJson\Enums\PointExceptionType;
-use RonAppleton\GeoJson\Exceptions\Point as PointException;
+use AppEngine\GeoJson\Abstracts\GeoJsonObject;
+use AppEngine\GeoJson\Enums\PointExceptionType;
+use AppEngine\GeoJson\Exceptions\Point as PointException;
 
 class Point extends GeoJsonObject
 {

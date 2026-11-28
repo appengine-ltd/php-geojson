@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace RonAppleton\GeoJson\Interfaces;
+namespace AppEngine\GeoJson\Interfaces;
 
 interface Arrayable
 {

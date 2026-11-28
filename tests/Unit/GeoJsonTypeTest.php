@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace RonAppleton\GeoJson\Tests\Unit;
+namespace AppEngine\GeoJson\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
-use RonAppleton\GeoJson\Enums\GeoJsonType;
+use AppEngine\GeoJson\Enums\GeoJsonType;
 
 class GeoJsonTypeTest extends TestCase
 {

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace RonAppleton\GeoJson\Exceptions;
+namespace AppEngine\GeoJson\Exceptions;
 
-use RonAppleton\GeoJson\Enums\PolygonExceptionType;
+use AppEngine\GeoJson\Enums\PolygonExceptionType;
 use RuntimeException;
 use Throwable;
 

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace RonAppleton\GeoJson\Interfaces;
+namespace AppEngine\GeoJson\Interfaces;
 
-use RonAppleton\GeoJson\Enums\GeoJsonType;
+use AppEngine\GeoJson\Enums\GeoJsonType;
 
 interface GeoJsonObject
 {
