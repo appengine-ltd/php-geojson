@@ -72,7 +72,7 @@ use RonAppleton\GeoJson\Enums\GeoJsonType;
 use RonAppleton\GeoJson\Objects\Factory;
 
 $polygon = Factory::make(GeoJsonType::Polygon);
-$polygon->setExteriorRing($southwest, $northwest, $northeast, $southeast, $southwest);
+$polygon->setExteriorRing($southwest, $southeast, $northeast, $northwest, $southwest);
 $polygon->addInteriorRing($holeSouthwest, $holeNorthwest, $holeNortheast, $holeSoutheast, $holeSouthwest);
 
 $geoJson = $polygon->toJson();
