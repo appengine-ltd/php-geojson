@@ -28,7 +28,7 @@ serialisation and unserialisation of GeoJSON data.
 ## Installation
 
 Install with composer: `composer require ronappleton/php-geojson`. This
-library requires PHP >= 8.1.
+library requires PHP >= 8.3.
 
 ## Usage
 
