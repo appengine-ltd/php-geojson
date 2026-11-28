@@ -1,194 +1,97 @@
-# php-geojson
+# PHP GeoJSON
 
-GeoJSON object builder.
+[![Latest Stable Version](https://poser.pugx.org/ronappleton/php-geojson/v)](https://packagist.org/packages/ronappleton/php-geojson)
+[![PHP Version Require](https://poser.pugx.org/ronappleton/php-geojson/require/php)](https://packagist.org/packages/ronappleton/php-geojson)
+[![License](https://poser.pugx.org/ronappleton/php-geojson/license)](https://packagist.org/packages/ronappleton/php-geojson)
 
-[![License](http://poser.pugx.org/ronappleton/php-geojson/license)](https://packagist.org/packages/ronappleton/php-geojson)
-[![PHP Version Require](http://poser.pugx.org/ronappleton/php-geojson/require/php)](https://packagist.org/packages/ronappleton/php-geojson)
-[![Codacy Badge](https://app.codacy.com/project/badge/Grade/fe5f212d36ba4eaca8d982362b254ea0)](https://www.codacy.com/gh/ronappleton/php-geojson/dashboard?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=ronappleton/php-geojson&amp;utm_campaign=Badge_Grade)
-[![Codacy Badge](https://app.codacy.com/project/badge/Coverage/fe5f212d36ba4eaca8d982362b254ea0)](https://www.codacy.com/gh/ronappleton/php-geojson/dashboard?utm_source=github.com&utm_medium=referral&utm_content=ronappleton/php-geojson&utm_campaign=Badge_Coverage)
-[![Dependents](http://poser.pugx.org/ronappleton/php-geojson/dependents)](https://packagist.org/packages/ronappleton/php-geojson)
+PHP GeoJSON is a library from [App Engine Ltd](https://github.com/appengine-ltd) for creating, serialising, parsing, and validating GeoJSON data in PHP applications. It provides object models for common GeoJSON geometries, features, and feature collections, with coordinate and structure checks built into the API.
 
-## Introduction
+The library follows the GeoJSON format defined by [RFC 7946](https://datatracker.ietf.org/doc/html/rfc7946) and is also used by the [Tile38 PHP client](https://github.com/appengine-ltd/tile38-php-client).
 
-This library is a simple builder for GeoJSON objects for use within php.
+## Requirements
 
-The inspiration for this is another project I am working on
-[Tile38 PHP Client](https://github.com/ronappleton/tile38-php-client) in that
-project part of the requirement is valid GeoJSON objects, so this library is
-being made to fulfill that requirement.
-
-For more information about GeoJSON objects, please see
-[This Website](https://terraformer-js.github.io/glossary/) or the official
-[RFC 7946](https://datatracker.ietf.org/doc/html/rfc7946)
-
-The initial release of this library provides the functionality for use within
-the Tile38 project, this release ensures full implementation of the RFC 7946
-serialisation and unserialisation of GeoJSON data.
+- PHP 8.3 or later
 
 ## Installation
 
-Install with composer: `composer require ronappleton/php-geojson`. This
-library requires PHP >= 8.3.
+Install the package with Composer:
 
-## Usage
-
-The library provides:
-
-```php
-RonAppleton\GeoJson\Enums\GeoJsonType::class
-RonAppleton\GeoJson\Objects\BoundingBox::class
-RonAppleton\GeoJson\Objects\Feature::class
-RonAppleton\GeoJson\Objects\FeatureCollection::class
-RonAppleton\GeoJson\Objects\GeometryCollection::class
-RonAppleton\GeoJson\Objects\LineString::class
-RonAppleton\GeoJson\Objects\MultiLineString::class
-RonAppleton\GeoJson\Objects\MultiPoint::class
-RonAppleton\GeoJson\Objects\MultiPolygon::class
-RonAppleton\GeoJson\Objects\Point::class
-RonAppleton\GeoJson\Objects\Polygon::class
-RonAppleton\GeoJson\Objects\Parser::class
+```bash
+composer require ronappleton/php-geojson
 ```
 
-It also provides a factory for convenience, this is
-`RonAppleton\GeoJson\Objects\Factory::class`
+## Quick start
 
-And a parser for unserialisation, this is
-`RonAppleton\GeoJson\Objects\Parser::class`
-
-Using the factory provides a simple interface for creating the objects:
+Create a GeoJSON feature and serialise it to JSON:
 
 ```php
 use RonAppleton\GeoJson\Enums\GeoJsonType;
 use RonAppleton\GeoJson\Objects\Factory;
 
 $point = Factory::make(GeoJsonType::Point);
-$point->setPoints(100.0, 0.0);
-```
+$point->setPoints(-0.1276, 51.5072);
 
-And when making several objects of the same type, you can pass a count as the
-second parameter to the factory:
-
-```php
-[$point, $point2, $point3, $point4] = Factory::make(GeoJsonType::Point, 4);
-```
-
-All objects provide a `toArray()` method and a `toJson()` method, when making
-objects of combined types, like Polygons etc, the toArray and toJson methods
-cascade through all objects so they will all be converted automatically.
-
-### Point
-
-`Point` is used as the position primitive throughout the library, so
-`toArray()` returns a bare position `[longitude, latitude, ?altitude]` rather
-than a full GeoJSON object:
-
-```php
-$point = Factory::make(GeoJsonType::Point);
-$point->setPoints(100.0, 0.0);
-$point->setAltitude(10.0);
-
-$point->toArray(); // [100.0, 0.0, 10.0]
-$point->toJson();  // [100,0,10]
-```
-
-### LineString
-
-```php
-$lineString = Factory::make(GeoJsonType::LineString);
-$lineString->addPoints($point, $point2);
-
-$lineString->toArray(); // ['type' => 'LineString', 'coordinates' => [[...], [...]]]
-```
-
-### Polygon
-
-```php
-$polygon = Factory::make(GeoJsonType::Polygon);
-$polygon->setExteriorRing($point, $point2, $point3, $point);
-$polygon->addInteriorRing($holePoint, $holePoint2, $holePoint3, $holePoint);
-
-$polygon->toArray(); // ['type' => 'Polygon', 'coordinates' => [[...], [...]]]
-```
-
-Rings must contain at least four positions and must be closed (the first and
-last positions identical).
-
-### Feature
-
-```php
 $feature = Factory::make(GeoJsonType::Feature);
-$feature->setId('0001');
-$feature->setGeometry($lineString);
-$feature->setProperty('name', 'somewhere');
+$feature->setId('london');
+$feature->setGeometry($point);
+$feature->setProperty('name', 'London');
 
-$feature->toArray(); // ['type' => 'Feature', 'id' => '0001', 'geometry' => [...], 'properties' => [...]]
+$json = $feature->toJson();
 ```
 
-The geometry must be a geometry object (e.g. a `LineString`, `Polygon` or
-`GeometryCollection`) or `null`.
-
-### FeatureCollection
-
-```php
-$collection = Factory::make(GeoJsonType::FeatureCollection);
-$collection->addFeatures($feature, $feature2);
-
-$collection->toArray(); // ['type' => 'FeatureCollection', 'features' => [...]]
-```
-
-### BoundingBox
-
-```php
-$boundingBox = Factory::make(GeoJsonType::BoundingBox);
-$boundingBox->setPoints($southwest, $northeast);
-
-$feature->setBoundingBox($boundingBox);
-$feature->toArray(); // includes 'bbox' => [west, south, east, north]
-```
-
-For three-dimensional data pass a minimum and maximum altitude:
-
-```php
-$boundingBox->setAltitudes(-4.0, 6.0);
-$boundingBox->toArray(); // [west, south, -4.0, east, north, 6.0]
-```
-
-## Unserialisation
-
-The library provides a parser for converting GeoJSON strings and arrays back
-into objects. This gives clean round-trip symmetry with `toJson()` and
-`toArray()`:
+Parse GeoJSON from a JSON string or decoded PHP array:
 
 ```php
 use RonAppleton\GeoJson\Objects\Parser;
 
-// From a JSON string
-$featureCollection = Parser::fromJson('{"type":"FeatureCollection","features":[...]}');
-$featureCollection->toArray(); // same structure as toJson() output
+$feature = Parser::fromJson($json);
+$array = $feature->toArray();
 
-// From a decoded array (e.g. from json_decode)
-$point = Parser::fromArray(['type' => 'Point', 'coordinates' => [100.0, 0.0]]);
+$point = Parser::fromArray([
+    'type' => 'Point',
+    'coordinates' => [-0.1276, 51.5072],
+]);
 ```
 
-A bare position array (2 or 3 elements) is also accepted and returns a `Point`,
-matching the library's position-primitive convention:
+The parser also accepts a bare position array of two or three numeric values and returns a `Point`.
+
+## Supported objects
+
+The library provides object models for:
+
+- **Geometries:** Point, MultiPoint, LineString, MultiLineString, Polygon, MultiPolygon, and GeometryCollection
+- **Features:** Feature and FeatureCollection
+- **Supporting types:** BoundingBox
+
+GeoJSON objects expose `toArray()` and `toJson()` methods. Coordinates use longitude, latitude, and an optional altitude. Longitude and latitude are range-checked; polygon rings must contain at least four positions and be closed.
+
+For example, create a polygon by setting its exterior ring and any interior rings:
 
 ```php
-$point = Parser::fromArray([100.0, 0.0, 10.0]);
-$point->toArray(); // [100.0, 0.0, 10.0]
+use RonAppleton\GeoJson\Enums\GeoJsonType;
+use RonAppleton\GeoJson\Objects\Factory;
+
+$polygon = Factory::make(GeoJsonType::Polygon);
+$polygon->setExteriorRing($southwest, $northwest, $northeast, $southeast, $southwest);
+$polygon->addInteriorRing($holeSouthwest, $holeNorthwest, $holeNortheast, $holeSoutheast, $holeSouthwest);
+
+$geoJson = $polygon->toJson();
 ```
 
-The parser validates GeoJSON structure and delegates to the existing setters
-for range checking (e.g. longitude/latitude bounds, bounding box ordering).
-Invalid input throws `RonAppleton\GeoJson\Exceptions\Parse`.
+Invalid input is reported through the library's typed exceptions, including `RonAppleton\GeoJson\Exceptions\Parse` for parsing errors.
 
-## Testing
+## Development
 
-The library ships with a PHPUnit suite and a code style ruleset
-(PHP_CodeSniffer):
+Install the development dependencies and run the test suite and coding-standard checks:
 
 ```bash
-composer test     # run the test suite
-composer cs       # check code style
-composer cs:fix   # automatically fix code style
+composer install
+composer test
+composer cs
 ```
+
+Pull requests are validated against PHP 8.3, 8.4, and 8.5.
+
+## License
+
+PHP GeoJSON is open-source software released under the [MIT License](LICENSE).
