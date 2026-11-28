@@ -25,8 +25,8 @@ composer require ronappleton/php-geojson
 Create a GeoJSON feature and serialise it to JSON:
 
 ```php
-use RonAppleton\GeoJson\Enums\GeoJsonType;
-use RonAppleton\GeoJson\Objects\Factory;
+use AppEngine\GeoJson\Enums\GeoJsonType;
+use AppEngine\GeoJson\Objects\Factory;
 
 $point = Factory::make(GeoJsonType::Point);
 $point->setPoints(-0.1276, 51.5072);
@@ -42,7 +42,7 @@ $json = $feature->toJson();
 Parse GeoJSON from a JSON string or decoded PHP array:
 
 ```php
-use RonAppleton\GeoJson\Objects\Parser;
+use AppEngine\GeoJson\Objects\Parser;
 
 $feature = Parser::fromJson($json);
 $array = $feature->toArray();
@@ -68,8 +68,8 @@ GeoJSON objects expose `toArray()` and `toJson()` methods. Coordinates use longi
 For example, create a polygon by setting its exterior ring and any interior rings:
 
 ```php
-use RonAppleton\GeoJson\Enums\GeoJsonType;
-use RonAppleton\GeoJson\Objects\Factory;
+use AppEngine\GeoJson\Enums\GeoJsonType;
+use AppEngine\GeoJson\Objects\Factory;
 
 $polygon = Factory::make(GeoJsonType::Polygon);
 $polygon->setExteriorRing($southwest, $southeast, $northeast, $northwest, $southwest);
@@ -78,7 +78,7 @@ $polygon->addInteriorRing($holeSouthwest, $holeNorthwest, $holeNortheast, $holeS
 $geoJson = $polygon->toJson();
 ```
 
-Invalid input is reported through the library's typed exceptions, including `RonAppleton\GeoJson\Exceptions\Parse` for parsing errors.
+Invalid input is reported through the library's typed exceptions, including `AppEngine\GeoJson\Exceptions\Parse` for parsing errors.
 
 ## Development
 

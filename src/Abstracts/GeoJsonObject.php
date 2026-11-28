@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace RonAppleton\GeoJson\Abstracts;
+namespace AppEngine\GeoJson\Abstracts;
 
 use JsonException;
-use RonAppleton\GeoJson\Enums\BoundingBoxExceptionType;
-use RonAppleton\GeoJson\Enums\GeoJsonType;
-use RonAppleton\GeoJson\Exceptions\BoundingBox as BoundingBoxException;
-use RonAppleton\GeoJson\Interfaces\Arrayable;
-use RonAppleton\GeoJson\Interfaces\GeoJsonObject as GeoJsonObjectInterface;
-use RonAppleton\GeoJson\Interfaces\Jsonable;
-use RonAppleton\GeoJson\Objects\BoundingBox;
+use AppEngine\GeoJson\Enums\BoundingBoxExceptionType;
+use AppEngine\GeoJson\Enums\GeoJsonType;
+use AppEngine\GeoJson\Exceptions\BoundingBox as BoundingBoxException;
+use AppEngine\GeoJson\Interfaces\Arrayable;
+use AppEngine\GeoJson\Interfaces\GeoJsonObject as GeoJsonObjectInterface;
+use AppEngine\GeoJson\Interfaces\Jsonable;
+use AppEngine\GeoJson\Objects\BoundingBox;
 
 use function json_encode;
 

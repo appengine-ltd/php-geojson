@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace RonAppleton\GeoJson\Exceptions;
+namespace AppEngine\GeoJson\Exceptions;
 
 use RuntimeException;
 use Throwable;

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace RonAppleton\GeoJson\Enums;
+namespace AppEngine\GeoJson\Enums;
 
 use function array_map;
 use function in_array;

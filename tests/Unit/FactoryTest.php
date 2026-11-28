@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace RonAppleton\GeoJson\Tests\Unit;
+namespace AppEngine\GeoJson\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
-use RonAppleton\GeoJson\Enums\GeoJsonType;
-use RonAppleton\GeoJson\Objects\BoundingBox;
-use RonAppleton\GeoJson\Objects\Factory;
-use RonAppleton\GeoJson\Objects\Factory as ObjectFactory;
-use RonAppleton\GeoJson\Objects\Feature;
-use RonAppleton\GeoJson\Objects\FeatureCollection;
-use RonAppleton\GeoJson\Objects\GeometryCollection;
-use RonAppleton\GeoJson\Objects\LineString;
-use RonAppleton\GeoJson\Objects\MultiLineString;
-use RonAppleton\GeoJson\Objects\MultiPoint;
-use RonAppleton\GeoJson\Objects\MultiPolygon;
-use RonAppleton\GeoJson\Objects\Point;
-use RonAppleton\GeoJson\Objects\Polygon;
+use AppEngine\GeoJson\Enums\GeoJsonType;
+use AppEngine\GeoJson\Objects\BoundingBox;
+use AppEngine\GeoJson\Objects\Factory;
+use AppEngine\GeoJson\Objects\Factory as ObjectFactory;
+use AppEngine\GeoJson\Objects\Feature;
+use AppEngine\GeoJson\Objects\FeatureCollection;
+use AppEngine\GeoJson\Objects\GeometryCollection;
+use AppEngine\GeoJson\Objects\LineString;
+use AppEngine\GeoJson\Objects\MultiLineString;
+use AppEngine\GeoJson\Objects\MultiPoint;
+use AppEngine\GeoJson\Objects\MultiPolygon;
+use AppEngine\GeoJson\Objects\Point;
+use AppEngine\GeoJson\Objects\Polygon;
 
 class FactoryTest extends TestCase
 {

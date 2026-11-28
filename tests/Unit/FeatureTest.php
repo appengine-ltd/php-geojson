@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace RonAppleton\GeoJson\Tests\Unit;
+namespace AppEngine\GeoJson\Tests\Unit;
 
 use JsonException;
 use PHPUnit\Framework\TestCase;
-use RonAppleton\GeoJson\Enums\GeoJsonType;
-use RonAppleton\GeoJson\Exceptions\Feature as FeatureException;
-use RonAppleton\GeoJson\Objects\BoundingBox;
-use RonAppleton\GeoJson\Objects\Factory;
-use RonAppleton\GeoJson\Objects\Feature;
-use RonAppleton\GeoJson\Objects\Point;
+use AppEngine\GeoJson\Enums\GeoJsonType;
+use AppEngine\GeoJson\Exceptions\Feature as FeatureException;
+use AppEngine\GeoJson\Objects\BoundingBox;
+use AppEngine\GeoJson\Objects\Factory;
+use AppEngine\GeoJson\Objects\Feature;
+use AppEngine\GeoJson\Objects\Point;
 
 class FeatureTest extends TestCase
 {

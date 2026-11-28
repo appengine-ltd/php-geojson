@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace RonAppleton\GeoJson\Objects;
+namespace AppEngine\GeoJson\Objects;
 
-use RonAppleton\GeoJson\Enums\GeoJsonType;
-use RonAppleton\GeoJson\Interfaces\GeoJsonObject;
+use AppEngine\GeoJson\Enums\GeoJsonType;
+use AppEngine\GeoJson\Interfaces\GeoJsonObject;
 
 class Factory
 {
@@ -23,7 +23,7 @@ class Factory
     
     private static function getClass(GeoJsonType $type): string
     {
-        return 'RonAppleton\\GeoJson\\Objects\\' . $type->name;
+        return 'AppEngine\\GeoJson\\Objects\\' . $type->name;
     }
 
     /**

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace RonAppleton\GeoJson\Objects;
+namespace AppEngine\GeoJson\Objects;
 
-use RonAppleton\GeoJson\Abstracts\GeoJsonObject;
-use RonAppleton\GeoJson\Enums\BoundingBoxExceptionType;
-use RonAppleton\GeoJson\Exceptions\BoundingBox as BoundingBoxException;
+use AppEngine\GeoJson\Abstracts\GeoJsonObject;
+use AppEngine\GeoJson\Enums\BoundingBoxExceptionType;
+use AppEngine\GeoJson\Exceptions\BoundingBox as BoundingBoxException;
 
 use function array_splice;
 

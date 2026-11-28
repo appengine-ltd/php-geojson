@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace RonAppleton\GeoJson\Tests\Unit;
+namespace AppEngine\GeoJson\Tests\Unit;
 
 use JsonException;
 use PHPUnit\Framework\TestCase;
-use RonAppleton\GeoJson\Enums\GeoJsonType;
-use RonAppleton\GeoJson\Exceptions\NotEnoughPoints;
-use RonAppleton\GeoJson\Objects\Factory;
-use RonAppleton\GeoJson\Objects\LineString;
-use RonAppleton\GeoJson\Objects\Point;
+use AppEngine\GeoJson\Enums\GeoJsonType;
+use AppEngine\GeoJson\Exceptions\NotEnoughPoints;
+use AppEngine\GeoJson\Objects\Factory;
+use AppEngine\GeoJson\Objects\LineString;
+use AppEngine\GeoJson\Objects\Point;
 
 class LineStringTest extends TestCase
 {

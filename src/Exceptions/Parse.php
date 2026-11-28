@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace RonAppleton\GeoJson\Exceptions;
+namespace AppEngine\GeoJson\Exceptions;
 
-use RonAppleton\GeoJson\Enums\ParseExceptionType;
+use AppEngine\GeoJson\Enums\ParseExceptionType;
 use RuntimeException;
 use Throwable;
 

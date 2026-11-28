@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace RonAppleton\GeoJson\Tests\Unit;
+namespace AppEngine\GeoJson\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
-use RonAppleton\GeoJson\Enums\GeoJsonType;
-use RonAppleton\GeoJson\Objects\Factory;
-use RonAppleton\GeoJson\Objects\MultiPoint;
-use RonAppleton\GeoJson\Objects\Point;
+use AppEngine\GeoJson\Enums\GeoJsonType;
+use AppEngine\GeoJson\Objects\Factory;
+use AppEngine\GeoJson\Objects\MultiPoint;
+use AppEngine\GeoJson\Objects\Point;
 
 class MultiPointTest extends TestCase
 {

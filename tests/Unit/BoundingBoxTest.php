@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace RonAppleton\GeoJson\Tests\Unit;
+namespace AppEngine\GeoJson\Tests\Unit;
 
 use JsonException;
 use PHPUnit\Framework\TestCase;
-use RonAppleton\GeoJson\Enums\GeoJsonType;
-use RonAppleton\GeoJson\Exceptions\BoundingBox as BoundingBoxException;
-use RonAppleton\GeoJson\Objects\BoundingBox;
-use RonAppleton\GeoJson\Objects\Factory;
-use RonAppleton\GeoJson\Objects\Point;
+use AppEngine\GeoJson\Enums\GeoJsonType;
+use AppEngine\GeoJson\Exceptions\BoundingBox as BoundingBoxException;
+use AppEngine\GeoJson\Objects\BoundingBox;
+use AppEngine\GeoJson\Objects\Factory;
+use AppEngine\GeoJson\Objects\Point;
 
 class BoundingBoxTest extends TestCase
 {
